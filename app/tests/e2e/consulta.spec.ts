@@ -27,7 +27,7 @@ test("no muestra el bloque de resultados antes de consultar", async ({ page }) =
 test("exige un dato antes de consultar", async ({ page }) => {
   await page.getByRole("button", { name: "Consultar" }).click();
 
-  const alerta = page.getByRole("alert");
+  const alerta = page.locator("form").getByRole("alert");
   await expect(alerta).toBeVisible();
   await expect(alerta).toContainText("Ingresa un número CEP o un nombre completo");
   await expect(page.getByRole("heading", { name: "Resultado" })).toHaveCount(0);
@@ -44,7 +44,7 @@ test("no envia la consulta sin resolver la verificacion anti-bots", async ({ pag
   await page.getByLabel("Número de colegiatura CEP").fill("00001");
   await page.getByRole("button", { name: "Consultar" }).click();
 
-  const alerta = page.getByRole("alert");
+  const alerta = page.locator("form").getByRole("alert");
   await expect(alerta).toBeVisible();
   await expect(alerta).toContainText("Completa la verificación");
   expect(peticiones, "no debe salir ninguna peticion a la API").toHaveLength(0);
@@ -78,5 +78,5 @@ test("el formulario es operable con teclado y tiene etiquetas asociadas", async 
 
   // Enviar con Enter desde el campo debe seguir la misma ruta que el boton.
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.locator("form").getByRole("alert")).toBeVisible();
 });
