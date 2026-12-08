@@ -34,6 +34,17 @@ overrides:
   # GHSA-4qv8-2p9j-2685 y GHSA-f72v-6w45-q472: miniflare la fija en 7.30.0 y el
   # rango anterior admitia la correccion, pero el lockfile no se movia.
   'miniflare>undici': ^7.30.1
+  # miniflare y @cloudflare/vite-plugin fijan ws exacto (8.21.0 y 8.22.0):
+  # GHSA-37g9-w4hg-h9qr (agotamiento de memoria por respuestas pong sin limite)
+  # se corrige en 8.23.0 y queda fuera del alcance de Dependabot por la misma
+  # razon que undici. Rango con suelo en la version corregida. ws solo
+  # interviene en el desarrollo local y en wrangler, no viaja en el Worker.
+  ws: ^8.23.0
+  # terser llega por vite y por la cadena webpack de react-server-dom-webpack
+  # con rangos que ya admiten 5.51.3, pero el lockfile no se mueve solo.
+  # GHSA-6jpm-p5cq-9q44: el sourcemap de entrada puede filtrar sourcesContent.
+  # Solo interviene en el build.
+  terser: ^5.51.3
   # satori (via vinext > @vercel/og) fija fflate exacto en 0.7.3 desde vinext
   # 1.0.0-beta.12, vulnerable a GHSA-px8p-9vwx-vf98 (bucle infinito con ZIP64
   # malformado). Rango con suelo en la version corregida, por la misma razon
