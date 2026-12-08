@@ -6,16 +6,16 @@
 
 Prototipo para sustituir el validador `/validar/` del Colegio de Enfermeros del Perú (CEP)
 
-[![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-0f766e?style=flat-square&logo=cloudflare&logoColor=white)](https://enfermeros-demo.yersongallardo.com/)
+[![Demo en vivo](.github/badges/demo-en-vivo.svg)](https://enfermeros-demo.yersongallardo.com/)
 [![DevSecOps](https://github.com/ygallardops/conoce-tu-enfermero-demo/actions/workflows/devsecops.yml/badge.svg?branch=main)](https://github.com/ygallardops/conoce-tu-enfermero-demo/actions/workflows/devsecops.yml)
 [![Despliegue](https://github.com/ygallardops/conoce-tu-enfermero-demo/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/ygallardops/conoce-tu-enfermero-demo/actions/workflows/deploy.yml)
 [![DAST](https://github.com/ygallardops/conoce-tu-enfermero-demo/actions/workflows/dast.yml/badge.svg?branch=main)](https://github.com/ygallardops/conoce-tu-enfermero-demo/actions/workflows/dast.yml)
-[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue?style=flat-square)](LICENSE)
+[![Licencia MIT](.github/badges/licencia-mit.svg)](LICENSE)
 
-[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white)](https://developers.cloudflare.com/workers/)
-[![React 19](https://img.shields.io/badge/React%2019-20232A?style=flat-square&logo=react&logoColor=61DAFB&cacheSeconds=86400)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)](https://www.terraform.io/)
+[![Cloudflare Workers](.github/badges/cloudflare-workers.svg)](https://developers.cloudflare.com/workers/)
+[![React 19](.github/badges/react-19.svg)](https://react.dev/)
+[![TypeScript](.github/badges/typescript.svg)](https://www.typescriptlang.org/)
+[![Terraform](.github/badges/terraform.svg)](https://www.terraform.io/)
 
 [**Abrir la demo**](https://enfermeros-demo.yersongallardo.com/) | [Contrato OpenAPI](openapi/consulta-api.yaml) | [Política de seguridad](SECURITY.md) | [Mantenimiento de seguridad](SECURITY-MAINTENANCE.md)
 
