@@ -108,7 +108,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm exec wrangler deploy --config wrangler.deploy.jsonc
 
+      # Termina en segundos. El tope convierte un proceso colgado en un fallo
+      # visible en lugar de minutos de espera con el paso en verde.
       - name: Verificar la demo desplegada
+        timeout-minutes: 2
         env:
           DEMO_BASE_URL: https://enfermeros-demo.yersongallardo.com
         run: pnpm run security:smoke:live

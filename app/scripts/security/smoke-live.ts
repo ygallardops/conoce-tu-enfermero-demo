@@ -9,16 +9,21 @@ function assertSecurityHeaders(response: Response, { noStore = false } = {}) {
   if (noStore) assert.equal(response.headers.get("cache-control"), "no-store");
 }
 
+// Cada cuerpo se cancela tras comprobar cabeceras: un cuerpo sin leer mantiene
+// el socket abierto y el proceso no sale hasta que vence el temporizador de
+// undici, unos 400 s en CI, aunque las comprobaciones ya hayan pasado.
 const root = await fetch(new URL("/", baseUrl), { redirect: "error" });
 assert.equal(root.status, 200);
 assertSecurityHeaders(root, { noStore: true });
 assert.match(root.headers.get("content-security-policy") ?? "", /frame-ancestors/);
+await root.body?.cancel();
 
 const getApi = await fetch(new URL("/api/v1/consulta", baseUrl), { method: "GET", redirect: "error" });
 assert.equal(getApi.status, 405);
 assert.equal(getApi.headers.get("allow"), "POST");
 assert.ok(getApi.headers.get("x-request-id"));
 assertSecurityHeaders(getApi, { noStore: true });
+await getApi.body?.cancel();
 
 const rejectedToken = await fetch(new URL("/api/v1/consulta", baseUrl), {
   method: "POST",
@@ -29,11 +34,13 @@ const rejectedToken = await fetch(new URL("/api/v1/consulta", baseUrl), {
 assert.equal(rejectedToken.status, 403);
 assert.ok(rejectedToken.headers.get("x-request-id"));
 assertSecurityHeaders(rejectedToken, { noStore: true });
+await rejectedToken.body?.cancel();
 
 const socialImage = await fetch(new URL("/og-card.jpg", baseUrl), { redirect: "error" });
 assert.equal(socialImage.status, 200);
 assert.equal(socialImage.headers.get("content-type"), "image/jpeg");
 assertSecurityHeaders(socialImage);
+await socialImage.body?.cancel();
 
 console.log(JSON.stringify({
   target: baseUrl.origin,
