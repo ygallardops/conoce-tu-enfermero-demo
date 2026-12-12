@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   title: "Conoce a tu Enfermero — Demo",
   description:
     "Prototipo público para consultar colegiatura y habilidad con datos sintéticos.",
+  // El nombre se parece al del validador oficial del CEP: no se indexa
+  // para que nadie llegue desde Google creyendo que consulta el padrón real.
+  robots: { index: false, follow: true },
 };
 
 export default function RootLayout({
