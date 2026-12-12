@@ -44,6 +44,7 @@ Prototipo para sustituir el validador `/validar/` del Colegio de Enfermeros del 
 - [Alcance y uso de marca](#alcance-y-uso-de-marca)
 - [Contratos públicos](#contratos-públicos)
 - [Contribuir](#contribuir)
+- [Caso de estudio](#caso-de-estudio)
 - [Licencia](#licencia)
 
 ## Qué resuelve
@@ -264,6 +265,10 @@ La identidad visual es propia y está inspirada en servicios públicos digitales
 ## Contribuir
 
 Es una demostración técnica personal y no acepta contribuciones de código externas. Los errores de documentación se reportan con un issue y las vulnerabilidades, en privado, según [`SECURITY.md`](SECURITY.md). El detalle está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Caso de estudio
+
+El problema, las decisiones, los resultados y los límites de este proyecto están explicados en [su caso de estudio](https://yersongallardo.com/proyectos/conoce-tu-enfermero/), en mi sitio [yersongallardo.com](https://yersongallardo.com/).
 
 ## Licencia
 
