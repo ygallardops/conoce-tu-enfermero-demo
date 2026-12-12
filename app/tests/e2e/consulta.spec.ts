@@ -19,6 +19,10 @@ test("presenta la consulta con el aviso de datos sinteticos", async ({ page }) =
   await expect(page.getByText("Datos sintéticos")).toBeVisible();
 });
 
+test("pide a los buscadores que no indexen la demo", async ({ page }) => {
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
 test("no muestra el bloque de resultados antes de consultar", async ({ page }) => {
   // La ausencia importa: un bloque vacio visible sugeriria que ya se consulto.
   await expect(page.getByRole("heading", { name: "Resultado" })).toHaveCount(0);
