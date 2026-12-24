@@ -14,6 +14,10 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # La version 2 no admite wrangler.jsonc y exige cloudflare.config.ts.
+      # Migrar cambia como se declara y se despliega el Worker: requiere ADR.
+      - dependency-name: "@cloudflare/vite-plugin"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
