@@ -62,6 +62,16 @@ El proyecto demuestra una arquitectura Lean de bajo mantenimiento, aislamiento d
 
 ## Arquitectura
 
+[![Página de consulta, Worker, padrón público en D1, carga del padrón y Turnstile](docs/arquitectura/1-uso.png)](docs/arquitectura/1-uso.png)
+
+| Diagrama | Qué responde |
+| --- | --- |
+| [Uso](docs/arquitectura/1-uso.png) | Qué partes tiene y qué ocurre en una consulta (C4, contenedores) |
+| [Infraestructura](docs/arquitectura/2-infraestructura.png) | Dónde se ejecuta cada parte (C4, despliegue) |
+| [Desarrollo y publicación](docs/arquitectura/3-publicacion.png) | Cómo llega un cambio a la demo publicada |
+
+Siguen la [notación del modelo C4](https://c4model.com/diagrams/notation) y se editan en [`arquitectura.drawio`](docs/arquitectura/arquitectura.drawio), una página por diagrama.
+
 ```mermaid
 flowchart LR
     U["Ciudadano"] --> E["Cloudflare Edge<br/>TLS, DDoS y rate limiting"]
