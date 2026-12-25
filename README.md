@@ -62,17 +62,15 @@ El proyecto demuestra una arquitectura Lean de bajo mantenimiento, aislamiento d
 
 ## Arquitectura
 
-```mermaid
-flowchart LR
-    U["Ciudadano"] --> E["Cloudflare Edge<br/>TLS, DDoS y rate limiting"]
-    E --> W["Cloudflare Worker<br/>UI, API y cabeceras de seguridad"]
-    W --> T["Turnstile<br/>verificación servidor a servidor"]
-    W --> D["D1<br/>proyección pública"]
+[![Página de consulta, Worker, padrón público en D1, carga del padrón y Turnstile](docs/arquitectura/1-uso.png)](docs/arquitectura/1-uso.png)
 
-    O["Origen privado<br/>fase institucional"] --> A["Adaptador / exportación"]
-    A --> S["Snapshot canónico<br/>validación y staging"]
-    S --> D
-```
+| Diagrama | Qué responde |
+| --- | --- |
+| [Uso](docs/arquitectura/1-uso.png) | Qué partes tiene y qué ocurre en una consulta (C4, contenedores) |
+| [Infraestructura](docs/arquitectura/2-infraestructura.png) | Dónde se ejecuta cada parte (C4, despliegue) |
+| [Desarrollo y publicación](docs/arquitectura/3-publicacion.png) | Cómo llega un cambio a la demo publicada |
+
+Siguen la [notación del modelo C4](https://c4model.com/diagrams/notation) y se editan en [`arquitectura.drawio`](docs/arquitectura/arquitectura.drawio), una página por diagrama.
 
 La actualización prevista es unidireccional: del origen privado sale una exportación mínima, que se valida, se carga en staging y se activa de forma atómica. Si la carga falla, el snapshot público anterior permanece activo. El origen real y sus credenciales quedan fuera de la aplicación pública.
 
