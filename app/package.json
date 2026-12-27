@@ -28,7 +28,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.3",
+    "@cloudflare/vite-plugin": "1.72.4",
     "@eslint/js": "9.39.5",
     "@next/eslint-plugin-next": "16.5.3",
     "@playwright/test": "1.66.1",
@@ -36,21 +36,21 @@
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-react": "6.4.0",
     "@vitejs/plugin-rsc": "0.5.41",
     "drizzle-kit": "0.31.11",
     "eslint": "9.39.4",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "react-server-dom-webpack": "19.3.1",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vinext": "1.4.9",
-    "vite": "8.4.5",
-    "wrangler": "4.176.1"
+    "vite": "8.4.6",
+    "wrangler": "4.177.0"
   },
   "type": "module"
 }
